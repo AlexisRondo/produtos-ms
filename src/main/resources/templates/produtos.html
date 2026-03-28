@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{title.vendas}">Produtos MS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+<div class="max-w-4xl mx-auto p-4">
+
+    <div th:replace="~{fragments.html :: navbar('produtos')}"></div>
+
+    <div class="bg-white p-4 mt-4 shadow-md rounded-md">
+        <div class="flex justify-between items-center mb-4">
+            <h1 class="text-2xl font-bold text-gray-800" th:text="#{produto.list.title}">Produtos</h1>
+            <a th:href="@{/produtos/novo}" class="px-4 py-2 bg-gray-800 text-white rounded"
+               th:text="#{produto.list.new}">Novo Produto</a>
+        </div>
+
+        <table class="w-full bg-white shadow-md rounded-md" th:unless="${#lists.isEmpty(produtos)}">
+            <thead>
+            <tr class="bg-gray-200">
+                <th class="py-2" th:text="#{produto.table.id}">Código</th>
+                <th class="py-2" th:text="#{produto.table.nome}">Nome</th>
+                <th class="py-2" th:text="#{produto.table.categoria}">Categoria</th>
+                <th class="py-2" th:text="#{produto.table.preco}">Preço</th>
+                <th class="py-2"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="produto : ${produtos}" class="border-t">
+                <td class="py-2 text-center" th:text="${produto.id}"></td>
+                <td class="py-2 text-center">
+                    <a th:href="@{/produtos/detalhe/{id}(id=${produto.id})}" th:text="${produto.nome}"
+                       class="text-blue-600 hover:underline"></a>
+                </td>
+                <td class="py-2 text-center" th:text="${produto.categoria}"></td>
+                <td class="py-2 text-center" th:text="${produto.preco}"></td>
+                <td class="py-2 text-center">
+                    <form th:action="@{/produtos/delete/{id}(id=${produto.id})}" method="post"
+                          onsubmit="return confirm(/*[[#{produto.delete.confirm}]]*/ 'Confirmar exclusão?')">
+                        <button type="submit" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+                                th:text="#{produto.delete.button}">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p class="text-center text-gray-500 mt-4" th:if="${#lists.isEmpty(produtos)}"
+           th:text="#{produto.list.empty}">Nenhum produto cadastrado</p>
+    </div>
+
+</div>
+</body>
+</html>
